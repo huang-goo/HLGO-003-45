@@ -213,7 +213,7 @@ public class StreamingJob extends AnomalyDetector {
 				}
 			}).name("rawCsvEmitter");
 
-		DataStream<List<TimestreamPoint>> mainStream = createKinesisSource(env, parameter)
+		DataStream<List<TimestreamPoint>> mainStream = input
 				.map(new AnomalyJsonToTimestreamPayloadFn(parameter)).name("MaptoTimestreamPayload");
 		
 		
